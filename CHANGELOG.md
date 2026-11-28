@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.6.1 (2026-11-28)
+
+### Fix
+
+- **sw**: amélioration du service worker (meilleure gestion du preload) [(7fadcbc)](https://forge.apps.education.fr/markpage/markpage.forge.apps.education.fr/-/commit/7fadcbc1f1ca600bfa2417059f8ba357151b0092)
+
+### Docs
+
+- explication pour le paramètre focus afin d'afficher seulement une section [(d9fbca1)](https://forge.apps.education.fr/markpage/markpage.forge.apps.education.fr/-/commit/d9fbca1e977a5151671ff6f077c45e36d2032fe4)
+
 ## 5.6.0 (2026-11-21)
 
 ### Feat
