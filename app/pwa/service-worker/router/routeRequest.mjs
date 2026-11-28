@@ -1,3 +1,4 @@
+// oxlint-disable one-var
 // ROUTAGE DES REQUÊTES
 
 // Trois stratégies de cache sont utilisées :
@@ -38,7 +39,7 @@ function routeForcedStrategy(event, request, strategy) {
 		}
 
 		case "cache-first": {
-			return cacheFirst(request);
+			return cacheFirst(event, request);
 		}
 
 		case "stale-while-revalidate": {
@@ -62,7 +63,7 @@ export function routeRequest(event, request) {
 	}
 
 	if (isPrecachedRequest(request)) {
-		return cacheFirst(request);
+		return cacheFirst(event, request);
 	}
 
 	if (isNavigationRequest(request)) {

@@ -1,3 +1,4 @@
+// oxlint-disable one-var
 // Met en cache la réponse réseau si elle est éligible (ni exclue, ni non cacheable).
 
 import { CACHE_MAX_ENTRIES, MAX_OPAQUE_ENTRIES } from "../../swConfig.mjs";

@@ -1,3 +1,4 @@
+// oxlint-disable one-var
 // STRATÉGIES DE CACHE
 
 import {
@@ -8,6 +9,7 @@ import {
 	STATIC_ASSETS_CACHE,
 } from "./cacheTypes.mjs";
 import { DEFAULT_TIMEOUT_MS, OFFLINE_URL } from "../../swConfig.mjs";
+import { cacheNetworkResponse } from "../helpers/cacheNetworkResponse.mjs";
 import { fetchAndCache } from "./fetchAndCache.mjs";
 import { isNavigationRequest } from "../../checks/checkRequestType.mjs";
 import { resolveAppUrl } from "../../helpers/url.mjs";
@@ -24,26 +26,46 @@ async function matchDataCache(request) {
 	return dataCache.match(request);
 }
 
-// Cache-first : on sert le cache si dispo, sinon on va chercher le réseau et on met à jour le cache.
-export async function cacheFirst(request) {
+async function refreshFromPreload(event, request) {
+	try {
+		const preloaded = await event.preloadResponse;
+		if (preloaded) {
+			await cacheNetworkResponse(request, preloaded, CORE_CACHE, event);
+		}
+	} catch {
+		// Hors-ligne ou preload annulé : on garde le cache existant.
+	}
+}
+
+// Cache-first :
+// On sert le cache en priorité, on utilise le preload si disponible pour rafraîchir le cache, sinon on va chercher le réseau et on met en cache la réponse pour la prochaine fois.
+export async function cacheFirst(event, request) {
+	const isNavigation = isNavigationRequest(request);
 	const cache = await caches.open(CORE_CACHE);
 	const cached =
 		(await cache.match(request)) || (await matchOpaqueCache(request));
+
 	if (cached) {
+		if (isNavigation) {
+			event.waitUntil(refreshFromPreload(event, request));
+		}
 		return cached;
 	}
+
 	try {
+		const preloaded = isNavigation ? await event.preloadResponse : undefined;
+		if (preloaded) {
+			await cacheNetworkResponse(request, preloaded.clone(), CORE_CACHE, event);
+			return preloaded;
+		}
 		return await fetchAndCache(request, CORE_CACHE);
 	} catch {
-		// Si la requête est de type "navigate" (HTML), on retombe sur la page offline si le réseau est indisponible.
-		if (isNavigationRequest(request)) {
+		if (isNavigation) {
 			return navigationFallback(request);
 		}
 		return new Response("Hors-ligne et aucune ressource en cache.", {
 			status: 503,
-			headers: {
-				"Content-Type": "text/plain; charset=utf-8",
-			},
+			headers: { "Content-Type": "text/plain; charset=utf-8" },
 		});
 	}
 }
