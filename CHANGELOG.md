@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.6.2 (2026-12-01)
+
+### Fix
+
+- **print**: délai plus important avant l'ouverture de la fenêtre d'impression (pour attendre que les CSS chargent [(a8164fe)](https://forge.apps.education.fr/markpage/markpage.forge.apps.education.fr/-/commit/a8164fef0495a1f0e1ac7456eb0a6f8f6ad834d3)
+- **css**: singlePage => fond blanc [(fe5085c)](https://forge.apps.education.fr/markpage/markpage.forge.apps.education.fr/-/commit/fe5085c3aa4c9719ef603f9e2116ae9743cd64e0)
+
 ## 5.6.1 (2026-11-28)
 
 ### Fix
