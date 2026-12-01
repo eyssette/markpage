@@ -192,6 +192,11 @@ function showdownExtensionAdmonitions() {
 				text = text.replace(/:::(<\/li>)/g, "$1\n:::");
 				// Supprimer les balises <p> ou les balises <br /> autour ou à la fin des admonitions
 				text = text.replace(/(<p>)?(:::.*?)(<\/p>|<br \/>)/g, "$2");
+				// Correctif pour les admonitions dont la fermeture se fait juste après une liste à puces (et sans ligne avant)
+				text = text
+					.replaceAll(":::</li>\n</ul>", "</li></ul>\n:::")
+					.replaceAll(":::</ul></li>", "</ul></li>\n:::")
+					.replaceAll(":::</ul></li>", "</ul></li>\n:::");
 				let level = 3;
 				text = processAdmonition(text, level);
 				while (text.includes(":".repeat(level + 1))) {
