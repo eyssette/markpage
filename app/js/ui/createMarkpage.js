@@ -148,6 +148,6 @@ export function createMarkpage(markpageData, urlSourceMarkpage) {
 		setTimeout(() => {
 			window.print();
 			leaveExportMode();
-		}, 100);
+		}, 500);
 	}
 }
