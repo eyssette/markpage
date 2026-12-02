@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.6.3 (2026-12-02)
+
+### Fix
+
+- **admonitions**: amélioration du correctif pour les admonitions collées à un autre élément [(b47b898)](https://forge.apps.education.fr/markpage/markpage.forge.apps.education.fr/-/commit/b47b89861ad5af363920f5c99d4b8321b27211d6)
+- **admonitions**: correctif pour les admonitions dont la fermeture se fait juste après une liste à puces (et sans ligne vide avant) [(13cc63a)](https://forge.apps.education.fr/markpage/markpage.forge.apps.education.fr/-/commit/13cc63ab8845e5c9ffd71908e58aa7a69e04b0c7)
+
 ## 5.6.2 (2026-12-01)
 
 ### Fix
