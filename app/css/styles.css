@@ -462,12 +462,12 @@ input {
 
 .admonition {
 	--info-icon: "📝";
-	--info-color-border: #1505a1;
+	--info-color-border: #0467aa;
 	--info-color-bg: rgb(1 125 255 / 7%);
 	--info-color-title: #004996;
 	--success-icon: "🌱";
-	--success-color-border: #02461f;
-	--success-color-bg: rgb(0 200 83 / 5%);
+	--success-color-border: #19694d;
+	--success-color-bg: #eff6f3;
 	--success-color-title: #115525;
 	--warning-icon: "❗";
 	--warning-color-border: #b94a48;
