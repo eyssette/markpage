@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.7.0 (2027-01-01)
+
+### Feat
+
+- **plugin**: gestion des diagrammes Mermaid (avec Pele) [(8bbc036)](https://forge.apps.education.fr/markpage/markpage.forge.apps.education.fr/-/commit/8bbc0367ee9a9a151e6feeb2c20a917e41f2ba09)
+
+### Fix
+
+- **admonitions**: ajustement de certaines couleurs [(82dc577)](https://forge.apps.education.fr/markpage/markpage.forge.apps.education.fr/-/commit/82dc5778fb4378eed0e43d2c1a35472499712636)
+
+### Chore
+
+- le serveur de développement se relance si on modifie des fichiers CSS pour les plugins [(9fdb561)](https://forge.apps.education.fr/markpage/markpage.forge.apps.education.fr/-/commit/9fdb56187acefc13a569643dc2ec1c8432263317)
+- suppression de l'ancien fichier de configuration du build [(d83a6f0)](https://forge.apps.education.fr/markpage/markpage.forge.apps.education.fr/-/commit/d83a6f05045b4127949691a94bfd6d8d0ee60ac6)
+
 ## 5.6.3 (2026-12-02)
 
 ### Fix
