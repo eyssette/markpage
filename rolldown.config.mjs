@@ -93,6 +93,7 @@ const getEsmConfig = async () => ({
 		development &&
 			watchExtraFiles([
 				`${appFolder}js/plugins/*.js`,
+				`${appFolder}js/plugins/*.css`,
 				`${appFolder}css/**/*.css`,
 			]),
 
