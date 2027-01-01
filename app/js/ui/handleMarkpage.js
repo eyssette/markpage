@@ -85,6 +85,18 @@ export function handleMarkpage(markpageData) {
 			}
 		}, 200);
 	}
+	const useMermaid = markpageData[4].includes("```mermaid");
+	if (useMermaid) {
+		deferContentDisplay = true;
+		const interval = setInterval(() => {
+			if (window.pele) {
+				clearInterval(interval);
+				for (const el of document.querySelectorAll("pre .mermaid"))
+					window.pele.mount(el, el.textContent);
+				makeContentVisible();
+			}
+		}, 200);
+	}
 	if (yaml && yaml.plugins && yaml.plugins.includes("lightbox")) {
 		const interval = setInterval(() => {
 			if (window.lightbox) {

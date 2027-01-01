@@ -1,0 +1,13 @@
+/* stylelint-disable selector-class-pattern */
+.pele-zoom {
+	display: none !important;
+}
+
+.pele {
+	--pele-font:
+		ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI,
+		Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Segoe UI Emoji,
+		Apple Color Emoji, Noto Color Emoji, Segoe UI Symbol;
+	--pele-font-mono: ui-monospace, monospace;
+	--pele-radius: 6px;
+}

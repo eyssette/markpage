@@ -199,13 +199,11 @@ Il suffit de les indiquer dans l'en-tête YAML ainsi : `plugins: kroki, lightbox
 
 Les plugins disponibles sont les suivants :
 
-#### Kroki
+#### Mermaid
 
-Mot-clé pour ajouter ce plugin : `kroki`
+Le plugin _mermaid_ permet d'utiliser la syntaxe mermaid pour générer des graphiques.
 
-_Kroki_ permet de générer automatiquement des graphiques avec la syntaxe suivante : Tikz, Mermaid, PlantUML, Graphviz, Excalidraw, Vega ou Vegalite.
-
-Pour cela, il faut utiliser un bloc code et indiquer au début la syntaxe qu'on veut utiliser, ainsi :
+Il est automatiquement ajouté s'il y a un diagramme mermaid dans le Markdown.
 
 ````markdown
 ```mermaid
@@ -213,6 +211,24 @@ On met ici son graphique avec la syntaxe mermaid
 ```
 
 ````
+
+#### Kroki
+
+Mot-clé pour ajouter ce plugin : `kroki`
+
+_Kroki_ permet de générer automatiquement des graphiques avec la syntaxe suivante : Tikz, PlantUML, Graphviz, Excalidraw, Vega ou Vegalite.
+
+Pour cela, il faut utiliser un bloc code et indiquer au début la syntaxe qu'on veut utiliser, ainsi :
+
+````markdown
+```tikz
+Code Tikz
+```
+
+````
+
+
+
 
 #### Lightbox
 

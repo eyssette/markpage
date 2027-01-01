@@ -50,6 +50,10 @@ export const allowedPlugins = {
 	flashmd: {
 		js: "js/plugins/flashmd.js",
 	},
+	mermaid: {
+		js: "js/plugins/mermaid.min.js",
+		css: "js/plugins/mermaid.css",
+	},
 };
 
 export const pluginsDependencies = {

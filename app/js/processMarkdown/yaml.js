@@ -172,6 +172,12 @@ export async function processYAML(markdownContent) {
 		if (yaml.plugins) {
 			yaml.plugins = yaml.plugins.toString();
 			yaml.plugins = yaml.plugins.replaceAll(" ", "").split(",");
+			// Plugin mermaid ajouté automatiquement si on a un diagramme mermaid dans le Markdown
+			if (markdownContent.includes("```mermaid")) {
+				if (!yaml.plugins.includes("mermaid")) {
+					yaml.plugins.push("mermaid");
+				}
+			}
 			let pluginsDependenciesArray = [];
 			// On ajoute aussi les dépendances pour chaque add-on
 			for (const [plugin, pluginDependencies] of Object.entries(

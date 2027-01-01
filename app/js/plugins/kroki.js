@@ -15,7 +15,7 @@ function krokiCreateImageFromSource(type, source) {
 
 function processKroki(md) {
 	md = md.replace(
-		/<pre><code class="(mermaid|tikz|graphviz|plantuml|excalidraw|vegalite|vega) language-.*?">((.|\n)*?)<\/code><\/pre>/gm,
+		/<pre><code class="(tikz|graphviz|plantuml|excalidraw|vegalite|vega) language-.*?">((.|\n)*?)<\/code><\/pre>/gm,
 		function (match, type, source) {
 			source = source
 				.replaceAll("\n\n\n", "\n\n")
